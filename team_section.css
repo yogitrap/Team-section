@@ -1,0 +1,134 @@
+*{
+    font-family: sans-serif;
+}
+.container{
+    margin: auto;
+    position: relative;
+    display: grid;
+    top: 10vh;
+    width: 80vw;
+    height: fit-content;
+    grid-template-columns: repeat(4,1fr);
+    border-radius: 30px;
+    overflow: hidden;
+}
+.description{
+    grid-column: span 2;
+    background-color: #f3f4f6;
+    background-image: url(Background_decor.svg);
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+.description *{
+    margin-bottom: 0.5em;
+}
+h6{
+    color: #3249ad;
+}
+.see_all{
+    display: flex;
+    align-items: flex-end;
+    background-color: #f3f4f6;
+}
+.see_all::after{
+    content: "";
+    background-image: url(arrow\ up\ right.svg);
+    display: inline-block;
+    height: 14px;
+    width: 14px;
+    background-size: cover;
+}
+
+.description span , .see_all span{
+    color: #404756;
+}
+.container > div{
+    position: relative;
+    padding:1rem;
+    height: 20vw;
+}
+
+.container > div:not(:first-child):not([class="see_all"]){
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+.container div:not([class="see_all"]):not([class="description"]){
+    color: #b4b8b9;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position-y:bottom;
+}
+h3{
+    margin-bottom: 0.5em;
+    color: white;
+}
+.grad{
+    position: absolute;
+    width: 100%;
+    height: 0% !important;
+    bottom: 0;
+    background-color: transparent;
+    box-shadow: 1px 1px 20px 8px black;
+    left: 0;
+}
+.liam_novack{
+    background-color:#c1b6f8;
+    background-image: url(person_1.png);
+}
+
+.Sophia_Moretti{
+    background-color:#edadd2;
+    background-image: url(person_2.png);
+}
+.Ethan_Rossi{
+    background-color: #9cc4f8;
+    background-image: url(person_3.png);
+}
+.Isabella_Ricci{
+    background-color: #f8d8b1;
+    background-image: url(person_4.png);
+}
+.Noah_Conti{
+    background-color: #86e7d4;
+    background-image: url(person_5.png);
+}
+
+@media (max-width:1024px){
+    .container{
+        grid-template-columns: repeat(3,1fr);
+    }
+    .see_all{
+        grid-column: 1;
+        grid-row: 3;
+    }
+    .description{
+        grid-column: span 3;
+    }
+}
+
+@media (max-width:640px){
+    .container{
+        grid-template-columns: repeat(1,1fr);
+        width: 90vw;
+        top: 2.5vh;
+    }
+    .container div:first-child{
+        height: fit-content;
+        padding: 3rem;
+    }
+    .container div{
+        height: 90vw;
+    }
+    .description{
+        grid-column: span 1;
+    }
+    .see_all{
+        grid-column: unset;
+        grid-row: unset;
+        order: 999;
+    }
+    .container div{
+        background-position-x:center;
+    }
+}
